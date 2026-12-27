@@ -123,12 +123,10 @@ public class Page1 extends AppCompatActivity  implements SensorEventListener {
                 float[] zf=convertArray(z_arr);
                 ArrayList<Float> ma_arrlist=new ArrayList<>();
                 MovingAverage MA=new MovingAverage(5);
-                Log.i("PEAK","Len of z_arr "+z_arr.size());
                 for(int i=0;i<x_arr.size();i++){
                     float scale =(float) Math.pow(10,4);
                     MA.pushValue(zf[i]);
                     float temp_ma=MA.getValue();
-                    Log.i("MA","avg : "+temp_ma);
                     ma_arrlist.add(Math.round(temp_ma*scale)/scale);
 
                 }
@@ -143,7 +141,6 @@ public class Page1 extends AppCompatActivity  implements SensorEventListener {
                         cross_count=cross_count+1;
                 }
                 float peaks=PeakDetection.peaksTroughs(convertArray(ma_arrlist),ma_arrlist.size()).size();
-                Log.i("PEAKS"," "+peaks+" cross count :"+cross_count);
                 respRate=peaks*(60/45);
                 tv3.setText("Respiratory rate per minute "+respRate );
             }
@@ -169,8 +166,7 @@ public class Page1 extends AppCompatActivity  implements SensorEventListener {
 
                 Intent intent = getIntent();
                 symptom_values = intent.getFloatArrayExtra("symp_list");
-                for(int i =0;i<symptom_values.length;i++)
-                    Log.i("DATALOG","values of symptom_values : "+symptom_values[i]);
+
                 Boolean status=db.insertuserdata(heart_bpm,respRate,symptom_values[0],symptom_values[1],symptom_values[2],symptom_values[3],symptom_values[4],symptom_values[5],symptom_values[6],symptom_values[7],symptom_values[8],symptom_values[9]);
                 Log.i("DATALOG","status of push is : "+status);
                 Toast.makeText(Page1.this,"Entire symtoms being pushed to DB",Toast.LENGTH_LONG);
@@ -210,7 +206,6 @@ public class Page1 extends AppCompatActivity  implements SensorEventListener {
                 for(int i=0;i<barr.size();i++){
                     Bitmap bmp=barr.get(i);
                     int red=getRedData(bmp);
-                    Log.i("VIDEO_CAPTURE","Red intensity :"+red);
                     // code from here onward
                     red_arr.add((float)red );
                     redMA.pushValue((float) red);
@@ -218,8 +213,6 @@ public class Page1 extends AppCompatActivity  implements SensorEventListener {
                 }
                 int peaks_red=PeakDetection.peaksTroughs(convertArray(red_arr),red_arr.size()).size()+1;
                 heart_bpm=peaks_red*60/44;
-                Log.i("VIDEO_CAPTURE","Peaks :  "+peaks_red);
-                Log.i("VIDEO_CAPTURE","Beats per minute "+heart_bpm);
                 tv.setText("Heart Rate: "+heart_bpm+" bpm");
             } catch (IOException e) {
                 e.printStackTrace();
@@ -232,9 +225,7 @@ public class Page1 extends AppCompatActivity  implements SensorEventListener {
         ArrayList<Bitmap> bArray = new ArrayList<Bitmap>();
         bArray.clear();
         MediaMetadataRetriever mRetriever = new MediaMetadataRetriever();
-        Log.i("VIDEO_CAPTURE","Before loading vid data with path: "+getRealPathFromURI(videoUri));
         mRetriever.setDataSource(Page1.this, videoUri);
-        Log.i("VIDEO_CAPTURE","Completed setting data source with path: "+getRealPathFromURI(videoUri));
         for(int i=0;i<=44*29;i+=10) // for incrementing 1s use 1000
         {
             bArray.add(mRetriever.getFrameAtIndex(i));
@@ -273,7 +264,6 @@ public class Page1 extends AppCompatActivity  implements SensorEventListener {
     // Sensor implements
     @Override
     public void onSensorChanged(SensorEvent event){
-        Log.i("ACC","X: "+event.values[0]+" Y: "+event.values[1]+" Z: "+event.values[2] );
         x_arr.add(event.values[0]);
         y_arr.add(event.values[1]);
         z_arr.add(event.values[2]);

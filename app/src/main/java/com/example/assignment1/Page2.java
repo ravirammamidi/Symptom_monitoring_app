@@ -5,7 +5,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -75,7 +74,6 @@ public class Page2 extends AppCompatActivity {
                     @Override
                     public void onItemSelected(AdapterView<?> parent, View view,
                                                int position, long id) {
-                        Log.i("ITEM", (String) parent.getItemAtPosition(position));
                         selected_symptoms.add((String) parent.getItemAtPosition(position));
                     }
 
@@ -87,7 +85,6 @@ public class Page2 extends AppCompatActivity {
                 RatingBar ratingBar=findViewById(R.id.ratingBar);
                 float rating = ratingBar.getRating();
                 selected_rating.add(rating);
-                Log.i("SYMP_LIST",String.valueOf(rating) + " ");
                 Toast.makeText(view.getContext(), "Symptom Saved "+selected_symptoms.size()+" "+rating,Toast.LENGTH_SHORT).show();
                 if(selected_symptoms.size()!=0){ // saving the entry
                     combined_list.replace(selected_symptoms.get(selected_symptoms.size()-1),rating);
@@ -108,7 +105,6 @@ public class Page2 extends AppCompatActivity {
                 for (int i=0;i<symptoms_items.length;i++) {
                     String key = symptoms_items[i];
                     Float value = combined_list.get(key);
-                    Log.i( "DATALOG","Key Value pairs:" + key +" - "+ value);
                     res=String.valueOf(value);
                     res_v[i]=value;
                     // do stuff
